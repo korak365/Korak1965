@@ -1,0 +1,30 @@
+{
+  "name": "shadow-pricing-tracker",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Tracks prices visible to authorized accounts by logging in and scraping account-specific price views.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "apify": "^3.4.2",
+    "crawlee": "^3.13.8",
+    "playwright": "^1.38.0",
+    "node-fetch": "^2.6.7"
+  },
+  "devDependencies": {
+    "@apify/eslint-config": "^1.0.0",
+    "eslint": "^9.29.0",
+    "eslint-config-prettier": "^10.1.5",
+    "prettier": "^3.5.3"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix"
+  },
+  "author": "Shadow Pricing Tracker",
+  "license": "ISC"
+}

@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output of Shadow Pricing Tracker",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Prices dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

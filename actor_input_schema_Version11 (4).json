@@ -1,0 +1,82 @@
+{
+  "title": "Input schema for Shadow Pricing Tracker",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "editor": "requestListSources",
+      "prefill": [
+        { "url": "https://YOUR_SITE.example/account/prices" }
+      ]
+    },
+    "loginUrl": {
+      "title": "Login URL",
+      "type": "string",
+      "default": "https://YOUR_SITE.example/login"
+    },
+    "credentialsKvKey": {
+      "title": "Credentials KV key",
+      "type": "string",
+      "description": "Key in Key-Value store containing JSON { \"username\": \"...\", \"password\": \"...\" } or API token object.",
+      "default": "SHADOW_PRICING_CREDENTIALS"
+    },
+    "loginSelectors": {
+      "title": "Login selectors",
+      "type": "object",
+      "description": "CSS selectors for login form elements",
+      "default": {
+        "username": "input[name=\"username\"]",
+        "password": "input[name=\"password\"]",
+        "submit": "button[type=\"submit\"]"
+      }
+    },
+    "priceSelectors": {
+      "title": "Price selectors",
+      "type": "object",
+      "description": "Selectors to extract price and title on product pages or listings (tune per site)",
+      "default": {
+        "price": ".price, .product-price, .account-price",
+        "title": "h1.product-title, .product-name",
+        "productId": "[data-product-id], .sku, .product-sku"
+      }
+    },
+    "maxRequestsPerCrawl": {
+      "title": "Max Requests per Crawl",
+      "type": "integer",
+      "default": 200
+    },
+    "concurrency": {
+      "title": "Max concurrency (browser instances)",
+      "type": "integer",
+      "default": 2
+    },
+    "useMobileUserAgent": {
+      "title": "Use mobile user agent",
+      "type": "boolean",
+      "default": false
+    },
+    "screenshot": {
+      "title": "Save screenshot",
+      "type": "boolean",
+      "default": true
+    },
+    "webhookUrl": {
+      "title": "Webhook URL for alerts",
+      "type": "string",
+      "default": ""
+    },
+    "storagePrefix": {
+      "title": "KVS storage prefix",
+      "type": "string",
+      "default": "shadow-pricing"
+    },
+    "respectRobots": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": ["startUrls", "loginUrl", "credentialsKvKey"]
+}

@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["productId", "title", "price", "currency", "source", "timestamp"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "productId": { "label": "Product ID", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "price": { "label": "Price", "format": "text" },
+          "currency": { "label": "Currency", "format": "text" },
+          "source": { "label": "Source", "format": "text" }
+        }
+      }
+    }
+  }
+}
